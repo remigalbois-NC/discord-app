@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clone Discord - Guillaume</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #2e3338; }
+        ::-webkit-scrollbar-thumb { background: #202225; border-radius: 10px; }
+        .no-select { user-select: none; }
+    </style>
+</head>
+<body class="bg-[#36393f] text-[#dcddde] font-sans h-screen overflow-hidden flex">
+
+    <nav class="w-[72px] bg-[#202225] flex flex-col items-center py-3 space-y-2 flex-shrink-0 no-select">
+        <div class="w-12 h-12 bg-[#5865f2] rounded-[15px] flex items-center justify-center text-white cursor-pointer transition-all duration-200">
+            <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2.05 21.95a1 1 0 001.213 1.213l4.782-1.388A9.957 9.957 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+        </div>
+        <div class="w-8 h-[2px] bg-[#36393f] rounded-full"></div>
+        <div class="w-12 h-12 bg-[#36393f] rounded-[24px] hover:rounded-[15px] hover:bg-[#5865f2] transition-all duration-200 cursor-pointer flex items-center justify-center text-gray-400 hover:text-white font-bold">G</div>
+    </nav>
+
+    <aside class="w-60 bg-[#2f3136] flex flex-col flex-shrink-0">
+        <div class="h-12 border-b border-[#202225] flex items-center px-3 shadow-sm">
+            <button class="bg-[#202225] text-gray-500 text-xs w-full py-1.5 px-2 rounded text-left hover:text-gray-300 transition-colors">
+                Rechercher une conversation...
+            </button>
+        </div>
+        <div class="flex-1 overflow-y-auto p-2">
+            <p class="text-[11px] font-bold text-gray-400 uppercase px-2 mb-2 no-select">Messages privés</p>
+            <div class="bg-[#393d43] text-white px-2 py-2 rounded flex items-center space-x-3 cursor-pointer">
+                <div class="relative flex-shrink-0">
+                    <img src="https://ui-avatars.com/api/?name=Guillaume&background=7289da&color=fff" class="rounded-full w-8 h-8" alt="Avatar">
+                    <div class="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-green-500 border-[3px] border-[#2f3136] rounded-full"></div>
+                </div>
+                <p class="font-medium text-sm truncate">Guillaume</p>
+            </div>
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col min-w-0 bg-[#36393f] relative">
+        <header class="h-12 border-b border-[#202225] flex items-center px-4 shadow-sm shrink-0">
+            <span class="text-gray-400 text-xl mr-2 font-light">@</span>
+            <span class="font-bold text-white">Guillaume</span>
+        </header>
+
+        <div class="flex-1 overflow-y-auto px-4" id="scroll-container">
+            <div class="flex flex-col mb-8 mt-8">
+                <div class="w-20 h-20 rounded-full mb-4">
+                     <img src="https://ui-avatars.com/api/?name=Guillaume&background=7289da&color=fff&size=128" class="rounded-full w-full h-full shadow-lg" alt="Avatar">
+                </div>
+                <h1 class="text-3xl font-extrabold text-white mb-2">Guillaume</h1>
+                <p class="text-gray-400">Début de l'historique avec @Guillaume</p>
+                <div class="h-[1px] bg-[#42454a] w-full mt-6"></div>
+            </div>
+
+            <div id="message-display" class="pb-4"></div>
+        </div>
+
+        <div class="px-4 pb-6">
+            <div id="typing-indicator" class="text-xs text-gray-400 px-4 mb-1 h-4 invisible">
+                <span class="font-bold">Guillaume</span> est en train d'écrire...
+            </div>
+            <form id="chat-form" class="bg-[#40444b] rounded-lg px-4 py-2.5 flex items-center">
+                <input id="message-input" type="text" autocomplete="off"
+                       placeholder="Envoyer un message à @Guillaume" 
+                       class="bg-transparent flex-1 outline-none text-[#dcddde] placeholder-[#72767d] text-sm py-1">
+            </form>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
